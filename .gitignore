@@ -1,0 +1,7 @@
+# Copies de sauvegarde que Git remplace
+*.bak
+*.old
+*~
+
+# Journaux de compilation
+*.log

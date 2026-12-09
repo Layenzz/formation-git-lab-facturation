@@ -1,0 +1,4 @@
+* text=auto
+*.sql text
+*.pks text
+*.pkb text
