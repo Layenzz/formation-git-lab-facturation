@@ -3,6 +3,9 @@ CREATE OR REPLACE PACKAGE BODY pkg_clients AS
   FUNCTION creer_client (p_nom IN VARCHAR2, p_email IN VARCHAR2) RETURN NUMBER IS
     v_id clients.id_client%TYPE;
   BEGIN
+    IF p_email IS NOT NULL AND NOT REGEXP_LIKE(p_email, '^[^@]+@[^@]+\.[^@]+$') THEN
+      RAISE_APPLICATION_ERROR(-20001, 'Email invalide : ' || p_email);
+    END IF;
     INSERT INTO clients (nom, email)
     VALUES (p_nom, LOWER(p_email))
     RETURNING id_client INTO v_id;
