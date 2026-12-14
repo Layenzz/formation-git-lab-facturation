@@ -24,5 +24,14 @@ CREATE OR REPLACE PACKAGE BODY pkg_clients AS
       RETURN NULL;
   END trouver_client;
 
+  FUNCTION nb_factures (p_id_client IN NUMBER) RETURN NUMBER IS
+    v_nb NUMBER;
+  BEGIN
+    SELECT COUNT(*) INTO v_nb
+      FROM factures
+     WHERE id_client = p_id_client;
+    RETURN v_nb;
+  END nb_factures;
+
 END pkg_clients;
 /
